@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaStrap Native</title>
+    <style>
+        :root { --bg: #080808; --panel: #111111; --accent: #0084ff; --text: #ffffff; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
+        
+        .card { background: var(--panel); border: 1px solid #222; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .accent-text { color: var(--accent); font-weight: bold; }
+        
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #000; border: 1px solid #333; color: white; border-radius: 6px; box-sizing: border-box; }
+        
+        .btn-container { display: flex; gap: 10px; margin-top: 10px; }
+        .btn { flex: 1; padding: 15px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        
+        .btn-save { background: #1a1a1a; color: white; border: 1px solid #333; }
+        .btn-launch { background: var(--accent); color: white; }
+        
+        .status { font-size: 12px; color: #666; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>🌊 AQUASTRAP <span class="accent-text">PRO</span></h2>
+        <p class="status">Device Status: <span style="color:var(--accent)">READY</span></p>
+    </div>
+
+    <div class="card">
+        <label>FastFlag Editor</label>
+        <input type="text" id="flagName" placeholder="FFlagName" value="FFlagMaxFPS">
+        <input type="text" id="flagVal" placeholder="Value" value="144">
+        
+        <div class="btn-container">
+            <button class="btn btn-save" onclick="saveFile()">GENERATE CONFIG</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <button class="btn btn-launch" onclick="launch()">SAVE & START ROBLOX</button>
+        <p class="status" id="path-msg">Target: /Android/data/com.roblox.client/files/ClientSettings/</p>
+    </div>
+
+    <script>
+        function saveFile() {
+            const name = document.getElementById('flagName').value;
+            const val = document.getElementById('flagVal').value;
+            const data = { [name]: val };
+            const blob = new Blob([JSON.stringify(data, null, 4)], {type: 'application/json'});
+            
+            // For APK version, this triggers the Android "Save As" menu
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'ClientAppSettings.json';
+            a.click();
+            alert("File Ready! Move this to your Roblox ClientSettings folder.");
+        }
+
+        function launch() {
+            saveFile();
+            setTimeout(() => {
+                window.location.href = "roblox://navigation/home";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
